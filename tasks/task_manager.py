@@ -6,12 +6,13 @@ def get_contracts_by_region(region: str) -> list:
         "Skellige": ["drowner", "leshen"],
         "Blaviken": ["vampire", "griffin"]
     }
-    pass
+    return all_contracts[region]
 
 
 # 2-) reward değeri şu formül ile hesaplanır. FORMULA = base_gold X (1 + difficulty X 0.1)
 def calculate_reward(base_gold: int, difficulty: int) -> float:
-    pass
+    formula= base_gold * (1 + difficulty * 0.1)
+    return formula
 
 
 # 3-) monster_name değerini weaknesses dictionary key değeri ile eşleşri ve karşısındaki list değerini return et.
@@ -22,19 +23,32 @@ def get_monster_weakness(monster_name: str) -> list:
         "griffin": ["hybrid oil", "aard"],
         "vampire": ["moon dust", "devil's puffball"]
     }
-    pass
+    monster_name=monster_name.lower()
+    return weaknesses[monster_name]
 
 
 # 4-) difficulty değeri 5'ten büyükse veya region 'Blaviken' ise bu fonksiyon 'True' dönmelidir. Diğer şartlarda fonksiyon 'False' dönmelidir.
 def is_high_danger_contract(difficulty: int, region: str) -> bool:
-    pass
+    if difficulty>5 or region =='Blaviken':
+        return True
+    else:
+        return False
+
+
 
 
 # 5-) Example inputtaki gibi bir liste monsters parametresi ile birlikte gelecektir. Bu listedeki her bir eleman ve kaç adet geççtiği bir dictionar olarak geri dönülecektir.
 # Example input: ['ghoul', 'leshen', 'ghoul', 'drowner', 'leshen', 'ghoul']
 # Output: {'ghoul': 3, 'leshen': 2, 'drowner': 1}
 def summarize_monster_data(monsters: list) -> dict:
-    pass
+    sayisi={}
+    for monster in monsters:
+        if monster in sayisi:
+            sayisi[monster]=sayisi[monster]+1
+        else:
+            sayisi[monster]=1
+    return sayisi
+    
 
 
 # 6-) contracts gibi bir list parametre olarak gelecektir. min_rewar değeri her bir contract için reward değerinden büyükse o elemanlar bir list olarak döneceklerdir.
@@ -46,14 +60,27 @@ def summarize_monster_data(monsters: list) -> dict:
     # ]
 #  Output: only contracts with reward >= min_reward
 def filter_contracts_by_reward(contracts: list, min_reward: int) -> list:
-    pass
+    sonuc=[]
+    for contract in contracts:
+        if contract["reward"] >= min_reward:
+            sonuc = sonuc + [contract]
+    return sonuc
+
 
 
 # 7-) Aşağıdaki listedeki gibi en sık görülen eleman listede bulunup return edilmelidir
 # Example input: ['ghoul', 'ghoul', 'leshen', 'drowner', 'ghoul']
 # Output: 'ghoul'
 def get_most_common_monster(monster_list: list) -> str:
-    pass
+    sayisi={}
+    for monster in monster_list:
+        if monster in sayisi:
+            sayisi[monster]=sayisi[monster]+1
+        else:
+            sayisi[monster]=1
+    return max(sayisi, key=sayisi.get)
+   
+
 
 
 # 8-) Aşağıdaki gibi bir contracts listesi parametre olarak alınacaktır. liste difficulty değerine göre küçükten büyüğe göre sıralanarak geri dönecektir.
@@ -63,14 +90,22 @@ def get_most_common_monster(monster_list: list) -> str:
 #     {"id": 3, "monster": "drowner", "difficulty": 1}
 # ]
 def sort_contracts_by_difficulty(contracts: list) -> list:
-    pass
+    for i in range(len(contracts)):
+        for j in range(i + 1, len(contracts)):
+            if contracts[i]["difficulty"] > contracts[j]["difficulty"]:
+                temp = contracts[i]
+                contracts[i] = contracts[j]
+                contracts[j] = temp
+
+    return contracts
 
 
 # 9-) Witcher adılığı ödüle yaptığı indirim sonrasında alması gereken ücreti hesaplamaktadır.
 # reward parametresi orijanl fiyatı, lambda discont ise yapılcak olan indirimi lmabda fonksiyonu olarak alır.
 # bu işlemi yapıp en son fiyatı dönen fonksiyonu yazınız.  
 def apply_discount(reward: float, lambda_discount) -> float:
-    pass
+    sonuc=lambda_discount(reward)
+    return sonuc
 
 
 #10-) Görevin her bir bölgede toplamda ne kadar contract olduğunu bulmaktır.
@@ -82,4 +117,15 @@ def apply_discount(reward: float, lambda_discount) -> float:
 #     {"id": 4, "region": "Novigrad"}
 # ]
 def count_contracts_by_region(contracts: list) -> dict:
-    pass
+    sayisi={}
+
+    for contract in contracts:
+        region=contract["region"]
+
+        if region in sayisi:
+            sayisi[region]=sayisi[region]+1
+
+        else:
+            sayisi[region]=1
+    return sayisi
+
